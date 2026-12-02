@@ -922,6 +922,17 @@ body[data-appearance-only] .ace-editor-preview { inset-block-end: env(safe-area-
   }
 }
 
+.ace-role-buttons { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ace-role-buttons .btn { overflow-wrap: anywhere; }
+.ace-role-buttons [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.ace-number-setting { display: grid; align-content: start; gap: .25rem; }
+.ace-number-setting small { font-size: .79rem; }
+.ace-type-panel > .btn { justify-self: start; }
+.ace-type-panel > p, .ace-type-blocks > p { margin: 0; }
+.ace-editor :is(.ace-section-button, .ace-theme-actions .btn, .ace-file-pick, .ace-role-buttons .btn, .ace-type-panel > .btn, .ace-fields select, .ace-fields input) {
+  min-block-size: 44px;
+}
+
 /* Social Core: светлая тема, карточки вложений, репосты, галерея, просмотрщик,
    окна «Сохранить» и «Поделиться», композер, доски, профиль, анимации.
    Подключается после style.css. */
@@ -3833,7 +3844,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     system: "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439",
     emoji: "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0435 \u044D\u043C\u043E\u0434\u0437\u0438"
   };
-  var typeMeasureLabel = { scale: "\u041C\u0430\u0441\u0448\u0442\u0430\u0431 (%)", weight: "\u0412\u0435\u0441", lineHeight: "\u0412\u044B\u0441\u043E\u0442\u0430 \u0441\u0442\u0440\u043E\u043A\u0438 (%)", tracking: "\u0418\u043D\u0442\u0435\u0440\u0432\u0430\u043B (\u0441\u043E\u0442\u044B\u0435 em)" };
+  var typeMeasureLabel = { scale: "\u0420\u0430\u0437\u043C\u0435\u0440 \u0442\u0435\u043A\u0441\u0442\u0430 (%)", weight: "\u0422\u043E\u043B\u0449\u0438\u043D\u0430 \u0431\u0443\u043A\u0432", lineHeight: "\u0412\u044B\u0441\u043E\u0442\u0430 \u0441\u0442\u0440\u043E\u043A\u0438 (%)", tracking: "\u0420\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u0431\u0443\u043A\u0432\u0430\u043C\u0438" };
   function readType(form2) {
     const values = {};
     for (const [name, value] of new FormData(form2)) {
@@ -3851,16 +3862,36 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
       form2.elements.namedItem("type-" + role + "-" + key2).value = key2 === "italic" && value !== void 0 ? value ? "italic" : "normal" : value ?? "";
     }
   }
+  var typeHints = {
+    scale: "100% \u2014 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440.",
+    weight: "400 \u2014 \u043E\u0431\u044B\u0447\u043D\u044B\u0439, 700 \u2014 \u0436\u0438\u0440\u043D\u044B\u0439.",
+    lineHeight: "150% \u2014 \u0432\u044B\u0441\u043E\u0442\u0430 \u0432 \u043F\u043E\u043B\u0442\u043E\u0440\u0430 \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0448\u0440\u0438\u0444\u0442\u0430.",
+    tracking: "0 \u2014 \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439, 5 \u2014 \u0447\u0443\u0442\u044C \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u0435\u0435."
+  };
+  var aceTypeRole = "interface";
+  function switchAceTypeRole(role) {
+    aceTypeRole = role;
+    for (const button of main.querySelectorAll("[data-ace-type-role]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.aceTypeRole === role));
+    }
+    for (const panel2 of main.querySelectorAll("[data-ace-type-panel]")) {
+      panel2.hidden = panel2.dataset.aceTypePanel !== role;
+    }
+  }
   function aceTypeFields(typography) {
-    return '<div class="ace-type-blocks"><h3>\u0422\u0438\u043F\u043E\u0433\u0440\u0430\u0444\u0438\u043A\u0430 \u043F\u043E \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043C</h3>' + aceTypeRoles.map((role) => {
+    const roleButtons = aceTypeRoles.map((role) => '<button type="button" class="btn" data-ace-type-role="' + role + '" aria-controls="ace-type-' + role + '" aria-pressed="' + (aceTypeRole === role) + '">' + typeRoleLabel[role] + "</button>").join("");
+    return '<div class="ace-type-blocks"><h3>\u0428\u0440\u0438\u0444\u0442 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u0445 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432</h3><p class="muted small">\u0412\u044B\u0431\u0435\u0440\u0438, \u043A\u0430\u043A\u043E\u0439 \u0442\u0435\u043A\u0441\u0442 \u0445\u043E\u0447\u0435\u0448\u044C \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C. \u041F\u0443\u0441\u0442\u043E\u0435 \u043F\u043E\u043B\u0435 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0442\u0435\u043C\u044B.</p><div class="ace-role-buttons" role="group" aria-label="\u041A\u0430\u043A\u043E\u0439 \u0442\u0435\u043A\u0441\u0442 \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C">' + roleButtons + "</div>" + aceTypeRoles.map((role) => {
       const style = typography[role] ?? {};
       const choice2 = (key2, label, options) => '<label class="field">' + label + '<select name="type-' + role + "-" + key2 + '"><option value="">\u041A\u0430\u043A \u0432 \u0442\u0435\u043C\u0435</option>' + options.map(([value, name]) => '<option value="' + value + '"' + ((key2 === "italic" ? style.italic !== void 0 && (style.italic ? "italic" : "normal") === value : style[key2] === value) ? " selected" : "") + ">" + name + "</option>").join("") + "</select></label>";
-      return '<div class="ace-setting-block"><h4>' + typeRoleLabel[role] + '</h4><div class="ace-fields">' + choice2("family", "\u0421\u0435\u043C\u0435\u0439\u0441\u0442\u0432\u043E", typeFamilies.map((key2) => [key2, typeValueLabel[key2]])) + choice2("fallback", "\u0420\u0435\u0437\u0435\u0440\u0432\u043D\u044B\u0439 \u0448\u0440\u0438\u0444\u0442", typeFallbacks.map((key2) => [key2, typeValueLabel[key2]])) + choice2("italic", "\u041D\u0430\u0447\u0435\u0440\u0442\u0430\u043D\u0438\u0435", [["normal", "\u041F\u0440\u044F\u043C\u043E\u0435"], ["italic", "\u041A\u0443\u0440\u0441\u0438\u0432"]]) + Object.entries(typeMeasures).map(([key2, [min, max]]) => field(
-        "type-" + role + "-" + key2,
-        typeMeasureLabel[key2],
-        'type="number" step="1" min="' + min + '" max="' + max + '"',
-        style[key2] ?? ""
-      )).join("") + "</div></div>";
+      return '<section id="ace-type-' + role + '" class="ace-setting-block ace-type-panel" data-ace-type-panel="' + role + '" aria-label="' + typeRoleLabel[role] + '"' + (aceTypeRole === role ? "" : " hidden") + '><div class="ace-fields">' + choice2("family", "\u0428\u0440\u0438\u0444\u0442", typeFamilies.map((key2) => [key2, typeValueLabel[key2]])) + choice2("fallback", "\u0420\u0435\u0437\u0435\u0440\u0432\u043D\u044B\u0439 \u0448\u0440\u0438\u0444\u0442", typeFallbacks.map((key2) => [key2, typeValueLabel[key2]])) + choice2("italic", "\u041D\u0430\u0447\u0435\u0440\u0442\u0430\u043D\u0438\u0435", [["normal", "\u041F\u0440\u044F\u043C\u043E\u0435"], ["italic", "\u041A\u0443\u0440\u0441\u0438\u0432"]]) + Object.entries(typeMeasures).map(([key2, [min, max]]) => {
+        const name = "type-" + role + "-" + key2;
+        return '<div class="ace-number-setting">' + field(
+          name,
+          typeMeasureLabel[key2],
+          'type="number" step="1" min="' + min + '" max="' + max + '" aria-describedby="' + name + '-help"',
+          style[key2] ?? ""
+        ) + '<small class="muted" id="' + name + '-help">' + typeHints[key2] + " \u041E\u0442 " + min + " \u0434\u043E " + max + ".</small></div>";
+      }).join("") + '</div><p class="muted small">\u0420\u0435\u0437\u0435\u0440\u0432\u043D\u044B\u0439 \u0448\u0440\u0438\u0444\u0442 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442\u0441\u044F, \u043A\u043E\u0433\u0434\u0430 \u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u043C \u043D\u0435\u0442 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0441\u0438\u043C\u0432\u043E\u043B\u0430.</p>' + btn("ace-reset-type-role", "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u044D\u0442\u043E\u0433\u043E \u0442\u0435\u043A\u0441\u0442\u0430", { data: 'data-role="' + role + '"' }) + "</section>";
     }).join("") + "</div>";
   }
   async function previewCatalogTheme(id, version) {
@@ -4236,7 +4267,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     const editor = section(
       "style",
       "\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0435",
-      "",
+      "\u0412\u044B\u0431\u0435\u0440\u0438 \u0433\u043E\u0442\u043E\u0432\u0443\u044E \u0442\u0435\u043C\u0443 \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439 \u043E\u0431\u0449\u0438\u0439 \u0432\u0438\u0434. \u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u043C\u043E\u0436\u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0432 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435 \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u043C.",
       aceOptionGroup("palette", "\u0426\u0432\u0435\u0442\u043E\u0432\u0430\u044F \u0441\u0445\u0435\u043C\u0430", Object.entries(aceOptions.palette), saved.palette, true) + '<div class="ace-quick-options">' + segments("textSize") + segments("density") + '<div class="ace-quick-font">' + select2("typography") + btn("ace-open-font", "\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0439 \u0448\u0440\u0438\u0444\u0442", { data: 'aria-haspopup="dialog"' }) + "</div></div>" + details("\u0424\u043E\u0440\u043C\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", segments("corners")) + details("\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438", fields("direction", "motion"))
     ) + section(
       "colors",
@@ -4246,7 +4277,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     ) + section(
       "fonts",
       "\u0428\u0440\u0438\u0444\u0442\u044B",
-      "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0435 \u0448\u0440\u0438\u0444\u0442\u044B \u0438\u043B\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u0442\u0435 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0435. \u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F WOFF2, WOFF, TTF \u0438 OTF.",
+      "\u0417\u0430\u0433\u0440\u0443\u0437\u0438 \u0441\u0432\u043E\u0439 \u0448\u0440\u0438\u0444\u0442 \u0434\u043B\u044F \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430, \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0439 \u0438\u043B\u0438 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432. \u041F\u043E\u0434\u043E\u0439\u0434\u0443\u0442 WOFF2, WOFF, TTF \u0438 OTF.",
       fontFile("interface", "ace-font", "ace-remove-font") + extraFontRoles.map((role) => fontFile(role, "ace-role-font-" + role, "ace-remove-role-font")).join("") + aceTypeFields(typography)
     ) + section(
       "backgrounds",
@@ -4270,17 +4301,17 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     ) + section(
       "icons",
       "\u0418\u043A\u043E\u043D\u043A\u0438",
-      "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u0442\u0435 \u0432\u043D\u0435\u0448\u043D\u0438\u0439 \u0432\u0438\u0434 \u0438\u043A\u043E\u043D\u043E\u043A \u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u0435 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u043A\u0438 SVG.",
+      "\u041F\u043E\u0434\u0431\u0435\u0440\u0438 \u0440\u0430\u0437\u043C\u0435\u0440, \u0446\u0432\u0435\u0442 \u0438 \u0441\u0442\u0438\u043B\u044C \u0438\u043A\u043E\u043D\u043E\u043A. \u0414\u043B\u044F \u043B\u0435\u043D\u0442\u044B \u0438 \u0440\u0435\u0430\u043A\u0446\u0438\u0438 \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0441\u0432\u043E\u0438 \u0437\u043D\u0430\u0447\u043A\u0438 SVG.",
       fields("iconSet", "iconStyle", "iconSize", "iconWeight", "iconColor", "avatarShape") + aceFile("\u0418\u043A\u043E\u043D\u043A\u0430 \u043B\u0435\u043D\u0442\u044B", "ace-icon", ".svg,image/svg+xml", aceIconDraft, "ace-remove-icon") + aceFile("\u0418\u043A\u043E\u043D\u043A\u0430 \u0440\u0435\u0430\u043A\u0446\u0438\u0438", "ace-action-icon", ".svg,image/svg+xml", aceActionIconDraft, "ace-remove-action-icon") + details("\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Aquamarine", fields("presenceStyle"))
     ) + section(
       "layout",
       "\u0418\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441",
-      "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440\u044B \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432, \u043E\u0442\u0441\u0442\u0443\u043F\u044B \u0438 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435. \u041F\u0443\u0441\u0442\u043E\u0435 \u043F\u043E\u043B\u0435 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0442\u0435\u043C\u044B.",
+      "\u0418\u0437\u043C\u0435\u043D\u0438 \u0440\u0430\u0437\u043C\u0435\u0440\u044B \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A, \u043A\u043D\u043E\u043F\u043E\u043A \u0438 \u043E\u0442\u0441\u0442\u0443\u043F\u043E\u0432 \u0438\u043B\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u044E. \u041F\u0443\u0441\u0442\u043E\u0435 \u043F\u043E\u043B\u0435 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0442\u0435\u043C\u044B.",
       aceLayoutFields(layout, ["zoom", "radius", "button", "row", "gap", "sidebar", "avatar", "icon", "input", "panelSide"]) + details("\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0441\u0442\u044C \u0438 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u044D\u0444\u0444\u0435\u043A\u0442\u044B", aceLayoutFields(layout, ["scrollbars", "selection", "activeMark", "blur", "alpha", "shadows"])) + details("\u0410\u043D\u0438\u043C\u0430\u0446\u0438\u044F", aceLayoutFields(layout, ["motionSpeed", "pageMotion", "messageMotion", "reactionMotion", "notificationMotion", "chatMotion"]))
     ) + section(
       "themes",
       "\u0424\u0430\u0439\u043B\u044B \u0442\u0435\u043C",
-      "\u0418\u043C\u043F\u043E\u0440\u0442 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440. \u042D\u043A\u0441\u043F\u043E\u0440\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B \u0432 \u0444\u0430\u0439\u043B .aqtheme.",
+      "\u041E\u0442\u043A\u0440\u043E\u0439 \u0444\u0430\u0439\u043B .aqtheme, \u0447\u0442\u043E\u0431\u044B \u043F\u0440\u0438\u043C\u0435\u0440\u0438\u0442\u044C \u0442\u0435\u043C\u0443. \u0421\u043A\u0430\u0447\u0430\u0439 \u0441\u0432\u043E\u0439 \u0444\u0430\u0439\u043B, \u0447\u0442\u043E\u0431\u044B \u043F\u0435\u0440\u0435\u043D\u0435\u0441\u0442\u0438 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435 \u0438\u043B\u0438 \u043F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F \u0438\u043C.",
       '<div class="ace-theme-actions"><label class="btn ace-file-pick">\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u0443<input type="file" id="ace-import" accept=".aqtheme" aria-label="\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u0443"></label>' + btn("ace-export", "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C .aqtheme") + (offlineAppearance ? "" : '<a class="btn" href="/#themes">\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0442\u0435\u043C</a><a class="btn" href="/#appearance-sync">\u0421\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044F</a>') + "</div>" + packageFields() + details("\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435", (canRestoreAce() ? btn("ace-restore", "\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0443\u044E \u0442\u0435\u043C\u0443") : "") + (canResetAceEdits() ? btn("ace-reset-edits", "\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0442\u0435\u043C\u044B") : "") + btn("ace-reset", "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435") + '<a class="btn" href="' + (standaloneAppearance ? "?ace=safe" : "/?ace=safe#appearance") + '">\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C</a>' + btn("page-theme-toggle", pageAppearanceEnabled() ? "\u041D\u0435 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u044B \u0441\u0442\u0440\u0430\u043D\u0438\u0446" : "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u044B \u0441\u0442\u0440\u0430\u043D\u0438\u0446"))
     );
     const preview2 = '<aside class="ace-editor-preview" aria-label="\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F"><div class="ace-preview-heading"><h2>\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440</h2><fieldset class="ace-preview-modes"><legend class="ace-visually-hidden">\u0420\u0435\u0436\u0438\u043C \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430</legend>' + [["light", "\u0421\u0432\u0435\u0442\u043B\u044B\u0439"], ["dark", "\u0422\u0451\u043C\u043D\u044B\u0439"], ["", "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439"]].map(([value, label]) => '<label class="ace-segment"><input type="radio" name="ace-preview-mode" form="ace-form" value="' + value + '"' + (value ? "" : " checked") + "><span>" + label + "</span></label>").join("") + "</fieldset></div>" + acePreviewSample(true) + '<p id="ace-draft-status" class="small muted" role="status"></p><p id="ace-color-status" class="ace-editor-error" role="alert"></p><p id="ace-package-status" class="small" role="status"></p><div class="ace-theme-actions">' + btn("ace-open-preview", "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440", { data: 'aria-haspopup="dialog"' }) + '<button type="submit" class="btn primary" form="ace-form">\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button><button id="ace-cancel" type="button" class="btn" data-action="ace-cancel" disabled>\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C</button></div></aside>';
@@ -4847,6 +4878,11 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
         refreshAceFiles();
         aceDraftChanged();
         return;
+      case "ace-reset-type-role": {
+        const panel2 = $("#ace-type-" + data.role);
+        for (const field2 of panel2.querySelectorAll("input, select")) field2.value = "";
+        return previewAppearanceForm($("#ace-form"));
+      }
       case "ace-open-color":
         return openAceColor(data.aceColor);
       case "ace-open-font": {
@@ -5551,6 +5587,8 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
       switchAceSection(section.dataset.aceSection);
       section.parentElement.scrollIntoView({ block: "nearest" });
     }
+    const typeRole = event.target.closest("[data-ace-type-role]");
+    if (typeRole) switchAceTypeRole(typeRole.dataset.aceTypeRole);
     const palette = event.target.closest("[data-ace-palette-mode]");
     if (palette) {
       const mode = palette.dataset.acePaletteMode;
@@ -5569,9 +5607,8 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     if (event.target.form?.id !== "ace-form") return;
     const panel2 = event.target.closest("[data-ace-panel]");
     if (panel2) switchAceSection(panel2.dataset.acePanel);
-    for (let parent = event.target.parentElement; parent && parent !== panel2; parent = parent.parentElement) {
-      if (parent.tagName === "DETAILS") parent.open = true;
-    }
+    const typePanel = event.target.closest("[data-ace-type-panel]");
+    if (typePanel) switchAceTypeRole(typePanel.dataset.aceTypePanel);
   }, true);
   document.addEventListener("change", async (event) => {
     const selectedRole = event.target.id?.replace(/^ace-role-font-/, "");
