@@ -678,11 +678,6 @@ body:not(.auth-page) .top { backdrop-filter: blur(var(--ace-blur, 0px)); }
   }
   .ace-example { display: none; }
 }
-.ace-editor .ace-mobile-preview { display: none; }
-@media (max-width: 850px) {
-  .ace-editor .ace-mobile-preview { display: inline-flex; width: fit-content; }
-  .ace-mobile-preview[aria-expanded="true"] + .ace-example { display: grid; }
-}
 @media (max-width: 650px) {
   .ace-editor-preview { inset-block-end: calc(58px + env(safe-area-inset-bottom)); }
 }
@@ -776,6 +771,12 @@ body[data-appearance-only] .ace-editor-preview { inset-block-end: env(safe-area-
 :root[data-ace-icon-size="large"] .ace-theme-action .ace-pixel-heart { width: 25px; height: 20px; }
 .ace-editor .ace-file-pick { color: var(--accent); background: transparent; }
 .ace-editor .ace-file-pick:hover { border-color: var(--accent); }
+.ace-editor-page .heading .btn, body[data-appearance-only] .heading .btn {
+  background: transparent; color: var(--accent);
+}
+.ace-preview-window { padding: .15rem; }
+.ace-preview-window .ace-example { display: grid; }
+.ace-preview-window .ace-example-post { margin: .8rem; }
 
 /* Social Core: светлая тема, карточки вложений, репосты, галерея, просмотрщик,
    окна «Сохранить» и «Поделиться», композер, доски, профиль, анимации.
@@ -1117,7 +1118,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
   <div id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
-  // public/ace-font.js
+  // ../CeZeOs/public/ace-font.js
   var fontLimit = 192 * 1024;
   var family = "CeZeOs ACE Custom";
   var maxSfntSize = 2 * 1024 * 1024;
@@ -1234,7 +1235,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     root.toggleAttribute("data-ace-font", Boolean(face));
   }
 
-  // public/ace-type.js
+  // ../CeZeOs/public/ace-type.js
   var aceTypeRoles = Object.freeze(["interface", "messages", "headings", "usernames", "communities", "code", "metadata", "emoji"]);
   var extraFontRoles = Object.freeze(["messages", "headings"]);
   var extraFontLimit = 128 * 1024;
@@ -1346,7 +1347,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     root.dataset.aceType = applied.join(" ");
   }
 
-  // public/ace-layout.js
+  // ../CeZeOs/public/ace-layout.js
   var measurements = Object.freeze({
     radius: [4, 28, 16],
     button: [40, 56, 44],
@@ -1407,7 +1408,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     }
   }
 
-  // public/ace-presets.js
+  // ../CeZeOs/public/ace-presets.js
   var acePresets = Object.freeze([
     ["aquamarine", "Aquamarine", "dark", "#0c0f17", "#070a12", "#0a0d15", "#141825", "#141825", "#e5eaf2", "#9ca3b2", "#5e6675", "#00e5c7", "#7b5cff"],
     ["cezeos", "CeZeOs", "dark", "#0c0f0d", "#090b0a", "#0f1310", "#151a16", "#1a1f1b", "#ece8dd", "#aaa89f", "#6e6d67", "#3fa866", "#1b6b3e"],
@@ -1432,7 +1433,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     ["tg-day", "Telegram Day", "light", "#ffffff", "#f4f4f5", "#ffffff", "#f4f4f5", "#ffffff", "#000000", "#707579", "#a2acb4", "#3390ec", "#6c5ce7"]
   ].map(([id, name, mode, shell, rail, list2, input, bubble, foreground, muted, dim, accent, secondary]) => Object.freeze({ id, name, mode, shell, rail, list: list2, input, bubble, foreground, muted, dim, accent, secondary })));
 
-  // public/ace-palette.js
+  // ../CeZeOs/public/ace-palette.js
   var colorRoles = Object.freeze({
     bg: "\u0424\u043E\u043D \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B",
     bar: "\u041D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F",
@@ -1638,7 +1639,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     window.addEventListener("cezeos-theme-mode", refreshAceColors);
   }
 
-  // public/ace-icon.js
+  // ../CeZeOs/public/ace-icon.js
   var iconLimit = 8192;
   var navigationIconPath = "icons/navigation.svg";
   var actionIconPath = "icons/actions.svg";
@@ -1698,7 +1699,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return '<span class="ace-stock-action" aria-hidden="true"><svg class="ace-pixel-heart" aria-hidden="true" focusable="false" width="20" height="16" viewBox="0 0 14 11" fill="currentColor" shape-rendering="crispEdges"><path d="M1 1h2V0h3v1h2V0h3v1h2v2h1v3h-1v1h-1v1h-2v1H9v1H8v1H6v-1H5V9H4V8H2V7H1V6H0V3h1Z"/></svg></span><svg class="ace-nav-icon ace-angular-action" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24"><path d="M12 21L3 12V6L7 3L12 7L17 3L21 6V12Z"/></svg>';
   }
 
-  // public/ace-background.js
+  // ../CeZeOs/public/ace-background.js
   var backgroundLimit = 512 * 1024;
   var signature = [137, 80, 78, 71, 13, 10, 26, 10];
   function checkBackground(bytes2) {
@@ -1758,7 +1759,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     else root.style.removeProperty("--ace-background");
   }
 
-  // public/ace-wallpapers.js
+  // ../CeZeOs/public/ace-wallpapers.js
   var wallpaperPaths = Object.freeze({
     main: "backgrounds/main.png",
     light: "backgrounds/light.png",
@@ -1817,7 +1818,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     }));
   }
 
-  // public/ace-manifest.js
+  // ../CeZeOs/public/ace-manifest.js
   var themePlatforms = Object.freeze(
     /** @type {const} */
     ["web", "desktop", "android", "ios"]
@@ -1863,7 +1864,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return themeMetadata(metadata);
   }
 
-  // public/ace.js
+  // ../CeZeOs/public/ace.js
   var key = "cezeos-ace-v1";
   var aceOptions = Object.freeze({
     palette: Object.freeze({
@@ -2097,7 +2098,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     applySavedAce();
   }
 
-  // public/ace-page.js
+  // ../CeZeOs/public/ace-page.js
   var pageOptions = ["palette", "typography", "corners", "density"];
   var pageMeasures = ["radius", "gap", "avatar"];
   var only = (input, names2) => input && typeof input === "object" && !Array.isArray(input) && Object.keys(input).every((key2) => names2.includes(key2));
@@ -2138,7 +2139,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     paintAceLayout(element, page2?.layout ?? {});
   }
 
-  // public/ace-preview.js
+  // ../CeZeOs/public/ace-preview.js
   var previewName = "preview.png";
   var previewLimit = 32 * 1024;
   function checkThemePreview(bytes2) {
@@ -2176,7 +2177,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return image2 ? checkThemePreview(new Uint8Array(await image2.arrayBuffer())) : void 0;
   }
 
-  // public/ace-package.js
+  // ../CeZeOs/public/ace-package.js
   var encoder = new TextEncoder();
   var decoder2 = new TextDecoder("utf-8", { fatal: true });
   var maxEntry = 8192;
@@ -2400,7 +2401,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     }
   }
 
-  // public/ace-sync.js
+  // ../CeZeOs/public/ace-sync.js
   var encoder2 = new TextEncoder();
   var context = (member) => encoder2.encode("CeZeOs ACE Sync v1:" + member);
   var iterations = 6e5;
@@ -2475,7 +2476,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return importAcePackage(new Blob([plain]));
   }
 
-  // public/ace-font-metadata.js
+  // ../CeZeOs/public/ace-font-metadata.js
   var metadataTags = /* @__PURE__ */ new Set(["name", "OS/2", "cmap"]);
   var woff2Tags = { 0: "cmap", 5: "name", 6: "OS/2" };
   var unicodeLimit = 1114112;
@@ -2668,7 +2669,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return start === end ? "U+" + hex(start) : "U+" + hex(start) + "\u2013" + hex(end);
   }
 
-  // public/icons.js
+  // ../CeZeOs/public/icons.js
   var paths = {
     feed: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10m-10 3h6"/>',
     people: '<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-4"/><circle cx="9.5" cy="7" r="4"/><path d="M16 3.3a4 4 0 0 1 0 7.4"/>',
@@ -2718,7 +2719,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || "") + "</svg>";
   }
 
-  // public/controls.js
+  // ../CeZeOs/public/controls.js
   var html = (value) => String(value).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -2889,7 +2890,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     }, true);
   }
 
-  // public/ui.js
+  // ../CeZeOs/public/ui.js
   var escape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var uri = encodeURIComponent;
   var link = (view3, id, tab) => "#" + view3 + (id ? "/" + uri(id) : "") + (tab ? "/" + uri(tab) : "");
@@ -2933,7 +2934,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     return ext.replace(/^x-/, "").toUpperCase();
   }
 
-  // public/cards.js
+  // ../CeZeOs/public/cards.js
   var privacy = { public: "\u041F\u0443\u0431\u043B\u0438\u0447\u043D\u0430\u044F", members: "\u0423\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0438", friends: "\u0414\u0440\u0443\u0437\u044C\u044F", private: "\u0422\u043E\u043B\u044C\u043A\u043E \u044F" };
   var chip = (text) => text ? '<span class="meta-chip">' + escape(text) + "</span>" : "";
   function credit(post) {
@@ -3018,7 +3019,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     });
   }
 
-  // public/composer.js
+  // ../CeZeOs/public/composer.js
   var MiB = 1024 * 1024;
   var limits = { image: 12 * MiB, audio: 32 * MiB, video: 64 * MiB, file: 32 * MiB };
   var maxItems = 10;
@@ -3393,7 +3394,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     form2.querySelector("textarea").focus();
   }
 
-  // public/viewer.js
+  // ../CeZeOs/public/viewer.js
   var dialog;
   var image;
   var counter;
@@ -3461,7 +3462,7 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
     dialog.querySelector(".viewer-close").focus();
   }
 
-  // public/app.js
+  // ../CeZeOs/public/app.js
   var $ = (selector) => document.querySelector(selector);
   var main = $("#main");
   var dialog2 = $("#dialog");
@@ -3991,6 +3992,9 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
       sample.style.setProperty("--tile-accent", preset.accent);
     }
   }
+  function acePreviewSample(inline = false) {
+    return '<div class="ace-example"><div class="ace-example-bar">' + icon("feed", 17) + '\u041B\u0435\u043D\u0442\u0430</div><article class="ace-example-post ace-custom-type"><div class="ace-example-person"><span class="avatar round" aria-hidden="true">\u0410</span><div><strong>\u0410\u043D\u043D\u0430</strong><small>\u0421\u0435\u0433\u043E\u0434\u043D\u044F, 14:32</small></div></div><h3>\u0423\u0442\u0440\u043E \u0443 \u043C\u043E\u0440\u044F</h3><p class="post-copy">\u041F\u0435\u0440\u0432\u044B\u0439 \u0441\u0432\u0435\u0442 \u043D\u0430 \u0432\u043E\u0434\u0435. \u041E\u0441\u0442\u0430\u0432\u043B\u044E \u044D\u0442\u043E\u0442 \u043C\u043E\u043C\u0435\u043D\u0442 \u0437\u0434\u0435\u0441\u044C.</p><div class="ace-example-actions" aria-hidden="true"><span class="ace-example-reaction ace-theme-action"' + (inline ? ' id="ace-action-icon-sample"' : "") + ">" + renderAceReaction(aceActionIconDraft) + "</span><span>12</span>" + icon("comment", 15) + "<span>3</span></div></article></div>";
+  }
   function appearanceEditor() {
     const labels = {
       palette: "\u0426\u0432\u0435\u0442\u043E\u0432\u0430\u044F \u0441\u0445\u0435\u043C\u0430",
@@ -4080,8 +4084,8 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
       "\u0418\u043C\u043F\u043E\u0440\u0442 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440. \u042D\u043A\u0441\u043F\u043E\u0440\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B \u0432 \u0444\u0430\u0439\u043B .aqtheme.",
       '<div class="ace-theme-actions"><label class="btn ace-file-pick">\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u0443<input type="file" id="ace-import" accept=".aqtheme" aria-label="\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u0443"></label>' + btn("ace-export", "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C .aqtheme") + (offlineAppearance ? "" : '<a class="btn" href="/#themes">\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0442\u0435\u043C</a><a class="btn" href="/#appearance-sync">\u0421\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044F</a>') + "</div>" + packageFields() + details("\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435", (canRestoreAce() ? btn("ace-restore", "\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0443\u044E \u0442\u0435\u043C\u0443") : "") + (canResetAceEdits() ? btn("ace-reset-edits", "\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0442\u0435\u043C\u044B") : "") + btn("ace-reset", "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435") + '<a class="btn" href="' + (standaloneAppearance ? "?ace=safe" : "/?ace=safe#appearance") + '">\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C</a>' + btn("page-theme-toggle", pageAppearanceEnabled() ? "\u041D\u0435 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u044B \u0441\u0442\u0440\u0430\u043D\u0438\u0446" : "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u0435\u043C\u044B \u0441\u0442\u0440\u0430\u043D\u0438\u0446"))
     );
-    const preview2 = '<aside class="ace-editor-preview" aria-label="\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F"><div class="ace-preview-heading"><h2>\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440</h2><fieldset class="ace-preview-modes"><legend class="ace-visually-hidden">\u0420\u0435\u0436\u0438\u043C \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430</legend>' + [["light", "\u0421\u0432\u0435\u0442\u043B\u044B\u0439"], ["dark", "\u0422\u0451\u043C\u043D\u044B\u0439"], ["", "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439"]].map(([value, label]) => '<label class="ace-segment"><input type="radio" name="ace-preview-mode" form="ace-form" value="' + value + '"' + (value ? "" : " checked") + "><span>" + label + "</span></label>").join("") + '</fieldset></div><button type="button" class="btn ace-mobile-preview" data-ace-mobile-preview aria-controls="ace-example" aria-expanded="false">\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440</button><div class="ace-example" id="ace-example"><div class="ace-example-bar">' + icon("feed", 17) + '\u041B\u0435\u043D\u0442\u0430</div><article class="ace-example-post ace-custom-type"><div class="ace-example-person"><span class="avatar round" aria-hidden="true">\u0410</span><div><strong>\u0410\u043D\u043D\u0430</strong><small>\u0421\u0435\u0433\u043E\u0434\u043D\u044F, 14:32</small></div></div><h3>\u0423\u0442\u0440\u043E \u0443 \u043C\u043E\u0440\u044F</h3><p class="post-copy">\u041F\u0435\u0440\u0432\u044B\u0439 \u0441\u0432\u0435\u0442 \u043D\u0430 \u0432\u043E\u0434\u0435. \u041E\u0441\u0442\u0430\u0432\u043B\u044E \u044D\u0442\u043E\u0442 \u043C\u043E\u043C\u0435\u043D\u0442 \u0437\u0434\u0435\u0441\u044C.</p><div class="ace-example-actions" aria-hidden="true"><span class="ace-example-reaction ace-theme-action" id="ace-action-icon-sample">' + renderAceReaction(aceActionIconDraft) + "</span><span>12</span>" + icon("comment", 15) + '<span>3</span></div></article></div><p id="ace-draft-status" class="small muted" role="status"></p><p id="ace-color-status" class="ace-editor-error" role="alert"></p><p id="ace-package-status" class="small" role="status"></p><div class="ace-theme-actions"><button type="submit" class="btn primary" form="ace-form">\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button><button id="ace-cancel" type="button" class="btn" data-action="ace-cancel" disabled>\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C</button></div></aside>';
-    return heading("\u041E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435") + '<div class="ace-editor"><nav class="ace-sections" aria-label="\u0420\u0430\u0437\u0434\u0435\u043B\u044B \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F">' + nav2 + '</nav><div class="ace-editor-grid"><form id="ace-form" class="ace-editor-form">' + editor + "</form>" + preview2 + "</div></div>";
+    const preview2 = '<aside class="ace-editor-preview" aria-label="\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F"><div class="ace-preview-heading"><h2>\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440</h2><fieldset class="ace-preview-modes"><legend class="ace-visually-hidden">\u0420\u0435\u0436\u0438\u043C \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430</legend>' + [["light", "\u0421\u0432\u0435\u0442\u043B\u044B\u0439"], ["dark", "\u0422\u0451\u043C\u043D\u044B\u0439"], ["", "\u0421\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439"]].map(([value, label]) => '<label class="ace-segment"><input type="radio" name="ace-preview-mode" form="ace-form" value="' + value + '"' + (value ? "" : " checked") + "><span>" + label + "</span></label>").join("") + "</fieldset></div>" + acePreviewSample(true) + '<p id="ace-draft-status" class="small muted" role="status"></p><p id="ace-color-status" class="ace-editor-error" role="alert"></p><p id="ace-package-status" class="small" role="status"></p><div class="ace-theme-actions"><button type="submit" class="btn primary" form="ace-form">\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button><button id="ace-cancel" type="button" class="btn" data-action="ace-cancel" disabled>\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C</button></div></aside>';
+    return heading("\u041E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435", "", btn("ace-open-preview", "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440", { symbol: "photo", data: 'aria-haspopup="dialog"' })) + '<div class="ace-editor"><nav class="ace-sections" aria-label="\u0420\u0430\u0437\u0434\u0435\u043B\u044B \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F">' + nav2 + '</nav><div class="ace-editor-grid"><form id="ace-form" class="ace-editor-form">' + editor + "</form>" + preview2 + "</div></div>";
   }
   async function view2(name, id) {
     const posts = (values) => page("posts", values);
@@ -4638,6 +4642,8 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
         refreshAceFiles();
         aceDraftChanged();
         return;
+      case "ace-open-preview":
+        return open("\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F", '<div class="ace-preview-window">' + acePreviewSample() + "</div>");
       case "ace-cancel":
         aceResourceRequest++;
         window.cezeosTheme?.preview();
@@ -5324,12 +5330,6 @@ dialog[open]::backdrop { animation: fade-in .18s ease-out; }
   main.addEventListener("click", (event) => {
     const section = event.target.closest("[data-ace-section]");
     if (section) switchAceSection(section.dataset.aceSection);
-    const preview2 = event.target.closest("[data-ace-mobile-preview]");
-    if (preview2) {
-      const expanded = preview2.getAttribute("aria-expanded") !== "true";
-      preview2.setAttribute("aria-expanded", String(expanded));
-      preview2.textContent = expanded ? "\u0421\u043A\u0440\u044B\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440" : "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440";
-    }
     const reset = event.target.closest("[data-ace-color-reset]");
     if (reset) {
       const form2 = reset.form, input = form2.elements.namedItem(reset.dataset.aceColorReset);
