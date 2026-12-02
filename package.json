@@ -1,1 +1,1 @@
-{"name":"@applememestm-pixel/ace","version":"0.1.5","type":"module","license":"MIT","exports":"./src/index.js","files":["src","docs","LICENSE"],"scripts":{"test":"node --test"}}
+{"name":"@applememestm-pixel/ace","version":"0.1.6","type":"module","license":"MIT","exports":"./src/index.js","files":["src","docs","LICENSE"],"scripts":{"test":"node --test"}}
