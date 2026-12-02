@@ -26,3 +26,5 @@ await ace.commit();    // Сохранение после подтвержден
 - Исходные адаптеры находятся в CeZeOs `public/ace.js` и Aquamarine `crates/aqua-client-ui/ui/src/lib/theme.ts`.
 - В 0.1.0 эти приложения сохраняют свои текущие внедрения. Новые интеграции используют API этого репозитория.
 - Демонстрация находится в `demo/index.html`. Для разработки запустите `python3 -m http.server 8080` из корня.
+
+Демонстрация с версии 0.1.1 использует полный редактор адаптера CeZeOs. Пересобрать её можно командой `bash tools/build-demo.sh /path/to/CeZeOs` при доступном `esbuild`. Минимальный пример подключения остался в `demo/adapter-example.js`.
