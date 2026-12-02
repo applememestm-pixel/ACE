@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE · Оформление</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f0d;--surface:#151a16;--text:#ece8dd;--muted:#aaa89f;--accent:#72bf8c;--line:#29312b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1050px,100%);margin:auto;padding:clamp(16px,4vw,36px)}h1,h2,p{margin:0 0 .65rem}
+small{color:var(--muted)}.shell{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr);gap:1.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.5rem}
+button,label.file{color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;font:inherit;cursor:pointer;padding:.45rem .65rem}
+button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+.cards button{display:grid;text-align:start;gap:.3rem;font-size:.8rem;padding:.3rem}.chip{height:2.4rem;border-radius:.45rem;display:grid;place-items:center}
+.chip i{height:.42rem;width:64%;border-radius:1rem}.tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
+aside{position:sticky;top:1rem;align-self:start}.sample{border:1px solid var(--line);border-radius:var(--ace-radius,14px);background:var(--surface);padding:1rem;overflow-wrap:anywhere}
+select{max-width:100%;font:inherit;background:transparent;color:inherit;padding:.45rem;border:1px solid var(--line);border-radius:.5rem}
+@media(max-width:680px){.shell{grid-template-columns:1fr}aside{position:static;grid-row:1}.cards{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+</style>
+<main><h1>Оформление ACE</h1>
+<div class="shell"><section><h2>Темы</h2><div class="cards" id="cards"></div>
+<div class="tools"><label>Импорт .aqtheme <input id="file" type="file" accept=".aqtheme"></label></div>
+<div class="tools"><button id="save">Сохранить</button><button id="cancel">Отменить</button><button id="rollback">Вернуть предыдущую</button><button id="export">Скачать .aqtheme</button></div><p id="status" role="status">Выберите тему.</p></section>
+<aside><h2>Предпросмотр</h2><div class="sample"><small>Сегодня, 14:32</small><h2 id="theme">Утро у моря</h2><p>Первый свет на воде. Оставлю этот момент здесь.</p><span style="color:var(--accent)">♡ 12</span></div></aside></div>
+</main><script type="module" src="./app.js"></script></html>
